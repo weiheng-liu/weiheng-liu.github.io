@@ -1,109 +1,262 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-  <title>weiheng-liu</title>
-
-  <meta name="author" content="Jon Barron">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-
+  <meta name="description" content="Weiheng Liu is a PhD student whose research focuses on embodied intelligence and reinforcement learning.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Weiheng Liu</title>
+  <link rel="icon" href="images/WeihengLiu_1.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="stylesheet.css">
+  <script src="media.js" defer></script>
 </head>
-
 <body>
-  <table
-    style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-    <tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr style="padding:0px">
-                <td style="padding:2.5%;width:63%;vertical-align:middle">
-                  <p class="name" style="text-align: center;">
-                    Weiheng Liu
-                  </p>
-                  <p>I am a second-year PhD student in a joint program, advised by Prof. <a href="https://hughw19.github.io/">He Wang</a> (Peking University, Galbot, BAAI) and Prof. <a href="https://people.ucas.ac.cn/~zhaodongbin?language=en">Dongbin Zhao</a> (Institute of Automation, Chinese Academy of Sciences).
-                    Prior to this, I received my bachelor’s degree from Beihang University. My research focuses on embodied intelligence.
-                  </p>
-                  <p style="text-align:center">
-                    <a href="mailto:weihliu2002@gmail.com">Email</a> &nbsp/&nbsp
-                    <a href="https://github.com/weiheng-liu">Github</a>
-                  </p>
-                </td>
-                <td style="padding:2.5%;width:40%;max-width:40%">
-                  <a href="images/profile.jpg"><img
-                      style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="profile photo"
-                      src="images/profile.jpg" class="hoverZoomLink"></a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+  <div class="page-loader" hidden aria-hidden="true">
+    <div class="loader-dots"><span></span><span></span><span></span><span></span></div>
+  </div>
+  <script>
+    // Start before the content paints; a failed or disabled script leaves the page accessible.
+    (() => {
+      const loader = document.querySelector('.page-loader');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (reducedMotion.matches || navigation?.type === 'back_forward') {
+        loader.remove();
+        return;
+      }
 
-          <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-            <tbody>
-            <tr>
-              <td style="padding-bottom:5px; padding-top:20px">
-                <heading style="font-size: 24px; display:block;">Publications</heading>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding-bottom: 10px; padding-top: 5px; font-size: 16px">
-                *: joint first author; &dagger; corresponding author(s)
-              </td>
-            </tr>
-            </tbody>
-          </table>
-          
-          
-        <div id="contentSelected" class="content active">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <!-- FetchBot -->
-          <tr>
-            <td style="padding:10px;width:30%;vertical-align:middle">
-              <div style="text-align:right;">
-                <video width="200" height="120" autoplay muted loop playsinline preload="metadata">
-                  <source src="videos/teaser.mp4" type="video/mp4">
-                </video>
-              </div>
-            </td>
-            <td style="padding:20px;width:70%;vertical-align:middle">
-              <papertitle style="font-weight:700; display:block; margin:0;">
-                FetchBot: Learning Generalizable Object Fetching in Cluttered Scenes via Zero-Shot Sim2Real
-              </papertitle>
-              <br>
-              <strong>Weiheng Liu*</strong>, Yuxuan Wan*, Jilong Wang, Yuxuan Kuang, Wenbo Cui, Xuesong Shi, Haoran Li, Dongbin Zhao, Zhizheng Zhang<sup>&dagger;</sup>, He Wang<sup>&dagger;</sup>
-              <br>
-              <a href="https://arxiv.org/abs/2502.17894">Paper</a> /
-              <a href="https://pku-epic.github.io/FetchBot/">Project</a> / 
-              <a href="https://github.com/weiheng-liu/FetchBot">Code</a> 
-              <br>
-              <em>Conference on Robot Learning <b>(CoRL)</b>, 2025.</em> <font color="red"><b>(Oral Presentation)</b></font>
-            </td>
-          </tr>
-          
-          <table width="100%" align="center" border="0" cellpadding="20">
-          </table>
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:0px">
-                  <br>
-                  <p style="text-align:right;font-size:small;">
-                    Derived from <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron's website</a>.
-                  </p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </td>
-      </tr>
-  </table>
+      const started = performance.now();
+      let finished = false;
+      let readyTimer;
+      const deadline = setTimeout(dismiss, 1800);
+      loader.hidden = false;
+
+      function dismiss() {
+        if (finished) return;
+        finished = true;
+        clearTimeout(deadline);
+        clearTimeout(readyTimer);
+        loader.classList.add('is-ready');
+        setTimeout(() => loader.remove(), 240);
+      }
+
+      function skip() {
+        dismiss();
+        loader.remove();
+      }
+
+      window.addEventListener('pagehide', skip, { once: true });
+      document.addEventListener('focusin', skip, { once: true });
+      document.addEventListener('DOMContentLoaded', () => {
+        const portrait = document.querySelector('.portrait img');
+        const ready = portrait?.decode ? portrait.decode().catch(() => {}) : Promise.resolve();
+        ready.then(() => {
+          if (!finished) readyTimer = setTimeout(dismiss, Math.max(0, 400 - (performance.now() - started)));
+        });
+      }, { once: true });
+    })();
+  </script>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section id="profile" class="intro" aria-labelledby="profile-name">
+      <div class="intro-copy">
+        <h1 id="profile-name">Weiheng Liu <span lang="zh-Hans">刘卫恒</span></h1>
+        <p class="subtitle"><strong>Ph.D. Candidate · CASIA</strong></p>
+        <p class="advisors">Co-advised by <a href="https://hughw19.github.io/" target="_blank" rel="noopener noreferrer">Prof. He Wang</a> &amp; <a href="https://scholar.google.com/citations?user=RxvYlNQAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Prof. Dongbin Zhao</a></p>
+        <ul class="profile-links" aria-label="Contact and profiles">
+          <li><a href="mailto:weihliu2002@gmail.com">Email</a></li>
+          <li><a href="https://github.com/weiheng-liu" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="portrait">
+        <a href="images/profile.jpg" aria-label="Open full-size portrait of Weiheng Liu">
+          <img src="images/profile.jpg" width="740" height="742" alt="Illustrated portrait of Weiheng Liu">
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">About Me</h2>
+      <div class="about-content">
+        <p class="bio">
+          I am a third-year PhD student in a joint program, co-advised by
+          <a href="https://hughw19.github.io/" target="_blank" rel="noopener noreferrer">Prof. He Wang</a> (<a class="institution-link" href="https://english.pku.edu.cn/" target="_blank" rel="noopener noreferrer">Peking University</a>) and
+          <a href="https://scholar.google.com/citations?user=RxvYlNQAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Prof. Dongbin Zhao</a>
+          (<a class="institution-link" href="http://english.ia.cas.cn/" target="_blank" rel="noopener noreferrer">Institute of Automation, Chinese Academy of Sciences</a>).
+          I received my bachelor’s degree from <a class="institution-link" href="https://ev.buaa.edu.cn/" target="_blank" rel="noopener noreferrer">Beihang University</a> in 2024.
+        </p>
+        <p class="research-focus">My research focuses on <strong>embodied intelligence</strong> and <strong>reinforcement learning</strong>.</p>
+      </div>
+    </section>
+
+    <section id="publications" class="publications" aria-labelledby="publications-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="publications-title">Selected Papers</h2>
+          <p class="publication-note"><span>* Equal contribution</span><span>† Corresponding author</span></p>
+        </div>
+      </div>
+
+      <div class="selected-list">
+        <article class="publication" aria-labelledby="poco-title">
+          <figure class="publication-media">
+            <a class="media-zoom" href="images/publications/poco.png" data-media="image" data-caption="POCO" aria-label="Enlarge POCO image">
+              <img src="images/publications/poco.png" alt="POCO framework for efficient and stable generative policy learning" width="4074" height="1952" loading="lazy" decoding="async">
+              <span class="media-hint" aria-hidden="true">View image ↗</span>
+            </a>
+          </figure>
+          <div class="publication-copy">
+            <h3 id="poco-title"><a href="https://arxiv.org/abs/2604.01860" target="_blank" rel="noopener noreferrer">Posterior Optimization with Clipped Objective for Bridging Efficiency and Stability in Generative Policy Learning</a></h3>
+            <p class="venue">IEEE Transactions on Robotics (T-RO), 2026</p>
+            <p class="authors">
+              Yuhui Chen, Haoran Li, Zhennan Jiang, Yuxing Qin, Yuxuan Wan, <strong>Weiheng Liu</strong>, Dongbin Zhao
+            </p>
+            <ul class="paper-links" aria-label="POCO resources">
+              <li><a href="https://arxiv.org/abs/2604.01860" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>paper<span aria-hidden="true">]</span></a></li>
+              <li><a href="https://cccedric.github.io/poco/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>project page<span aria-hidden="true">]</span></a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="publication" aria-labelledby="fetchbot-title">
+          <figure class="publication-media">
+            <a class="media-zoom" href="videos/teaser.mp4" data-media="video" data-caption="FetchBot" aria-label="Play FetchBot demonstration in a larger view">
+              <video muted loop playsinline preload="metadata" poster="images/publications/fetchbot.jpg" aria-label="FetchBot object-fetching demonstration">
+                <source src="videos/teaser.mp4" type="video/mp4">
+              </video>
+              <span class="media-hint" aria-hidden="true">Play / expand ↗</span>
+            </a>
+          </figure>
+          <div class="publication-copy">
+            <h3 id="fetchbot-title"><a href="https://arxiv.org/abs/2502.17894" target="_blank" rel="noopener noreferrer">FetchBot: Learning Generalizable Object Fetching in Cluttered Scenes via Zero-Shot Sim2Real</a></h3>
+            <p class="venue">
+              Conference on Robot Learning (CoRL), 2025 <strong>· Oral presentation</strong>
+            </p>
+            <p class="authors">
+              <strong>Weiheng Liu<sup>*</sup></strong>, Yuxuan Wan<sup>*</sup>, Jilong Wang, Yuxuan Kuang,
+              Wenbo Cui, Xuesong Shi, Haoran Li, Dongbin Zhao, Zhizheng Zhang<sup>†</sup>, He Wang<sup>†</sup>
+            </p>
+            <ul class="paper-links" aria-label="FetchBot resources">
+              <li><a href="https://arxiv.org/abs/2502.17894" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>paper<span aria-hidden="true">]</span></a></li>
+              <li><a href="https://pku-epic.github.io/FetchBot/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>project page<span aria-hidden="true">]</span></a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="all-papers" class="all-papers" aria-labelledby="all-papers-title">
+      <div class="section-heading">
+        <h2 id="all-papers-title">All Papers</h2>
+      </div>
+      <ul class="bibliography">
+        <li class="bibliography-entry">
+          <article aria-labelledby="all-poco-title">
+            <h3 id="all-poco-title"><a href="https://arxiv.org/abs/2604.01860" target="_blank" rel="noopener noreferrer">Posterior Optimization with Clipped Objective for Bridging Efficiency and Stability in Generative Policy Learning</a></h3>
+            <p class="authors">
+              Yuhui Chen, Haoran Li, Zhennan Jiang, Yuxing Qin, Yuxuan Wan, <strong>Weiheng Liu</strong>, Dongbin Zhao
+            </p>
+            <p class="venue">IEEE Transactions on Robotics (T-RO), 2026</p>
+            <ul class="paper-links" aria-label="POCO resources">
+              <li><a href="https://arxiv.org/abs/2604.01860" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>paper<span aria-hidden="true">]</span></a></li>
+              <li><a href="https://cccedric.github.io/poco/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>project page<span aria-hidden="true">]</span></a></li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="bibliography-entry">
+          <article aria-labelledby="all-wam-ttt-title">
+            <h3 id="all-wam-ttt-title"><a href="https://arxiv.org/abs/2607.06988" target="_blank" rel="noopener noreferrer">WAM-TTT: Steering World-Action Models by Watching Human Play at Test Time</a></h3>
+            <p class="authors">
+              Yusen Feng<sup>*</sup>, Bingchen Han<sup>*</sup>, Jiangran Lyu<sup>*</sup>, Kai Liu, Yixin Zheng,
+              Yuxuan Wan, <strong>Weiheng Liu</strong>, Sun Han, Ruiqin Li, Yulong Zhang, Fangfu Liu, Xuesong Shi,
+              Libin Liu<sup>†</sup>, Yizhou Wang<sup>†</sup>, Zhizheng Zhang<sup>†</sup>, He Wang<sup>†</sup>
+            </p>
+            <p class="venue">Conference on Robot Learning (CoRL), 2026</p>
+            <ul class="paper-links" aria-label="WAM-TTT resources">
+              <li><a href="https://arxiv.org/abs/2607.06988" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>paper<span aria-hidden="true">]</span></a></li>
+              <li><a href="https://wam-ttt.github.io/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>project page<span aria-hidden="true">]</span></a></li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="bibliography-entry">
+          <article aria-labelledby="all-hdflow-title">
+            <h3 id="all-hdflow-title"><a href="https://proceedings.mlr.press/v306/nandiraju26a.html" target="_blank" rel="noopener noreferrer">HDFlow: Hierarchical Diffusion-Flow Planning for Long-horizon Tasks</a></h3>
+            <p class="authors">
+              Gireesh Nandiraju<sup>*</sup>, Yuanliang Ju<sup>*</sup>, Chaoyi Xu,
+              <strong>Weiheng Liu</strong>, Yuxuan Wan, He Wang
+            </p>
+            <p class="venue">International Conference on Machine Learning (ICML), 2026 <strong>· Spotlight</strong></p>
+            <ul class="paper-links" aria-label="HDFlow resources">
+              <li><a href="https://proceedings.mlr.press/v306/nandiraju26a.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>paper<span aria-hidden="true">]</span></a></li>
+              <li><a href="https://hdflow-page.github.io/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>project page<span aria-hidden="true">]</span></a></li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="bibliography-entry">
+          <article aria-labelledby="all-diffudepgrasp-title">
+            <h3 id="all-diffudepgrasp-title"><a href="https://doi.org/10.1109/ICRA57385.2026.11696686" target="_blank" rel="noopener noreferrer">DiffuDepGrasp: Diffusion-based Depth Noise Modeling Empowers Sim2Real Robotic Grasping</a></h3>
+            <p class="authors">
+              Yingting Zhou, Wenbo Cui, <strong>Weiheng Liu</strong>, Guixing Chen, Haoran Li<sup>†</sup>, Dongbin Zhao
+            </p>
+            <p class="venue">IEEE International Conference on Robotics and Automation (ICRA), 2026</p>
+            <ul class="paper-links" aria-label="DiffuDepGrasp resources">
+              <li><a href="https://doi.org/10.1109/ICRA57385.2026.11696686" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>paper<span aria-hidden="true">]</span></a></li>
+              <li><a href="https://arxiv.org/abs/2511.12912" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>arXiv<span aria-hidden="true">]</span></a></li>
+              <li><a href="https://diffudepgrasp.github.io/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>project page<span aria-hidden="true">]</span></a></li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="bibliography-entry">
+          <article aria-labelledby="all-vla-survey-title">
+            <h3 id="all-vla-survey-title"><a href="https://doi.org/10.16383/j.aas.c250394" target="_blank" rel="noopener noreferrer">Survey of Vision-Language-Action Models for Embodied Manipulation</a></h3>
+            <p class="authors">
+              Haoran Li, Yuhui Chen, Wenbo Cui, <strong>Weiheng Liu</strong>, Kai Liu, Mingcai Zhou,
+              Zhengtao Zhang, Dongbin Zhao<sup>†</sup>
+            </p>
+            <p class="venue">Acta Automatica Sinica, 2026</p>
+            <ul class="paper-links" aria-label="VLA survey resources">
+              <li><a href="https://doi.org/10.16383/j.aas.c250394" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>paper<span aria-hidden="true">]</span></a></li>
+              <li><a href="https://arxiv.org/abs/2508.15201" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>arXiv<span aria-hidden="true">]</span></a></li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="bibliography-entry">
+          <article aria-labelledby="all-fetchbot-title">
+            <h3 id="all-fetchbot-title"><a href="https://arxiv.org/abs/2502.17894" target="_blank" rel="noopener noreferrer">FetchBot: Learning Generalizable Object Fetching in Cluttered Scenes via Zero-Shot Sim2Real</a></h3>
+            <p class="authors">
+              <strong>Weiheng Liu<sup>*</sup></strong>, Yuxuan Wan<sup>*</sup>, Jilong Wang, Yuxuan Kuang,
+              Wenbo Cui, Xuesong Shi, Haoran Li, Dongbin Zhao, Zhizheng Zhang<sup>†</sup>, He Wang<sup>†</sup>
+            </p>
+            <p class="venue">
+              Conference on Robot Learning (CoRL), 2025 <strong>· Oral presentation</strong>
+            </p>
+            <ul class="paper-links" aria-label="FetchBot resources">
+              <li><a href="https://arxiv.org/abs/2502.17894" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>paper<span aria-hidden="true">]</span></a></li>
+              <li><a href="https://pku-epic.github.io/FetchBot/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">[</span>project page<span aria-hidden="true">]</span></a></li>
+            </ul>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog class="media-dialog" aria-labelledby="media-caption">
+    <div class="dialog-toolbar">
+      <p id="media-caption"></p>
+      <button class="dialog-close" type="button" aria-label="Close media viewer" autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="dialog-content"></div>
+  </dialog>
+
+  <footer class="site-footer wrap">
+    <span>Weiheng Liu</span>
+    <a href="https://yueyang130.github.io/" target="_blank" rel="noopener noreferrer">Based on Yang Yue’s website <span aria-hidden="true">↗</span></a>
+  </footer>
 </body>
-
 </html>
